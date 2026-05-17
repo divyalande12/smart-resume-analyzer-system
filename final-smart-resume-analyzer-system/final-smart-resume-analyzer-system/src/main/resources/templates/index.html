@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Smart Resume Analyzer</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+width:500px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:blue;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:15px;
+background:blue;
+color:white;
+border:none;
+}
+
+table{
+width:100%;
+margin-top:20px;
+background:white;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid black;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Smart Resume Analyzer System</h1>
+
+<form th:action="@{/save}" th:object="${resume}" method="post">
+
+<input type="text" th:field="*{name}" placeholder="Enter Name" required>
+<input type="email" th:field="*{email}" placeholder="Enter Email" required>
+<input type="text" th:field="*{skills}" placeholder="Enter Skills" required>
+<input type="number" th:field="*{experience}" placeholder="Experience" required>
+
+<button type="submit">Submit Resume</button>
+
+</form>
+
+</div>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Skills</th>
+<th>Experience</th>
+</tr>
+
+<tr th:each="r : ${resumes}">
+<td th:text="${r.name}"></td>
+<td th:text="${r.email}"></td>
+<td th:text="${r.skills}"></td>
+<td th:text="${r.experience}"></td>
+</tr>
+
+</table>
+
+</body>
+</html>
